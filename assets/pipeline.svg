@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Clean Architecture request lifecycle: client to API to application to domain to infrastructure to database, and back">
+  <title>How a request travels through my architecture</title>
+
+  <defs>
+    <linearGradient id="pPanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#141827"/>
+    </linearGradient>
+
+    <linearGradient id="reqLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <pattern id="pGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="#6366f1" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+
+    <filter id="pGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <filter id="pSoft" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <clipPath id="pClip"><rect x="1" y="1" width="998" height="298" rx="14"/></clipPath>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9" fill="none" stroke="#2d3650" stroke-width="1.6" stroke-linecap="round"/>
+    </marker>
+
+    <style>
+      .mono { font-family: 'JetBrains Mono','Fira Code','SF Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace; }
+
+      .fwd { opacity: 0; animation: flash 8s ease-out infinite; }
+      @keyframes flash { 0% { opacity: 0; } 5% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+
+      .bck { opacity: 0; animation: flash 8s ease-out infinite; }
+
+      .n0 { animation-delay: 0.00s; } .n1 { animation-delay: 0.55s; } .n2 { animation-delay: 1.10s; }
+      .n3 { animation-delay: 1.65s; } .n4 { animation-delay: 2.20s; } .n5 { animation-delay: 2.75s; }
+
+      .b5 { animation-delay: 3.60s; } .b4 { animation-delay: 4.15s; } .b3 { animation-delay: 4.70s; }
+      .b2 { animation-delay: 5.25s; } .b1 { animation-delay: 5.80s; } .b0 { animation-delay: 6.35s; }
+
+      .dash { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+      @keyframes march { to { stroke-dashoffset: -12; } }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="298" rx="14" fill="url(#pPanel)" stroke="#242c42" stroke-width="1.5"/>
+
+  <g clip-path="url(#pClip)">
+    <rect x="0" y="0" width="1000" height="300" fill="url(#pGrid)"/>
+    <circle cx="500" cy="150" r="240" fill="#6366f1" opacity="0.05" filter="url(#pSoft)"/>
+
+    <!-- heading -->
+    <text class="mono" x="28" y="36" fill="#c9d1d9" font-size="13" font-weight="600" letter-spacing="1">REQUEST LIFECYCLE</text>
+    <text class="mono" x="28" y="54" fill="#3d4657" font-size="10.5" letter-spacing="0.4">how one HTTP call travels through the architecture I build in</text>
+    <g>
+      <rect x="828" y="22" width="144" height="22" rx="11" fill="#6366f1" fill-opacity="0.10" stroke="#6366f1" stroke-opacity="0.3"/>
+      <text class="mono" x="900" y="37" text-anchor="middle" fill="#818cf8" font-size="9.5" letter-spacing="0.8">CLEAN ARCHITECTURE</text>
+    </g>
+
+    <!-- connectors between layers -->
+    <g stroke="#2d3650" stroke-width="1.4" marker-end="url(#arrow)">
+      <line x1="164" y1="134" x2="186" y2="134"/>
+      <line x1="326" y1="134" x2="348" y2="134"/>
+      <line x1="488" y1="134" x2="510" y2="134"/>
+      <line x1="650" y1="134" x2="672" y2="134"/>
+      <line x1="812" y1="134" x2="834" y2="134"/>
+    </g>
+
+    <!-- ============ LAYERS ============ -->
+
+    <!-- 0: CLIENT -->
+    <g>
+      <rect x="28" y="88" width="134" height="92" rx="10" fill="#0b0e16" fill-opacity="0.8" stroke="#242c42"/>
+      <rect class="fwd n0" x="28" y="88" width="134" height="92" rx="10" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-width="1.5"/>
+      <rect class="bck b0" x="28" y="88" width="134" height="92" rx="10" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="1.5"/>
+      <text class="mono" x="95" y="112" text-anchor="middle" fill="#3d4657" font-size="8.5" letter-spacing="1.2">ENTRY</text>
+      <text class="mono" x="95" y="138" text-anchor="middle" fill="#c9d1d9" font-size="12.5" font-weight="600" letter-spacing="0.5">CLIENT</text>
+      <text class="mono" x="95" y="159" text-anchor="middle" fill="#6e7681" font-size="9">HTTP Request</text>
+    </g>
+
+    <!-- 1: API -->
+    <g>
+      <rect x="190" y="88" width="134" height="92" rx="10" fill="#0b0e16" fill-opacity="0.8" stroke="#242c42"/>
+      <rect class="fwd n1" x="190" y="88" width="134" height="92" rx="10" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-width="1.5"/>
+      <rect class="bck b1" x="190" y="88" width="134" height="92" rx="10" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="1.5"/>
+      <text class="mono" x="257" y="112" text-anchor="middle" fill="#3d4657" font-size="8.5" letter-spacing="1.2">LAYER 01</text>
+      <text class="mono" x="257" y="138" text-anchor="middle" fill="#c9d1d9" font-size="12.5" font-weight="600" letter-spacing="0.5">API</text>
+      <text class="mono" x="257" y="159" text-anchor="middle" fill="#6e7681" font-size="9">Controllers · JWT</text>
+    </g>
+
+    <!-- 2: APPLICATION -->
+    <g>
+      <rect x="352" y="88" width="134" height="92" rx="10" fill="#0b0e16" fill-opacity="0.8" stroke="#242c42"/>
+      <rect class="fwd n2" x="352" y="88" width="134" height="92" rx="10" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-width="1.5"/>
+      <rect class="bck b2" x="352" y="88" width="134" height="92" rx="10" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="1.5"/>
+      <text class="mono" x="419" y="112" text-anchor="middle" fill="#3d4657" font-size="8.5" letter-spacing="1.2">LAYER 02</text>
+      <text class="mono" x="419" y="138" text-anchor="middle" fill="#c9d1d9" font-size="12.5" font-weight="600" letter-spacing="0.5">APPLICATION</text>
+      <text class="mono" x="419" y="159" text-anchor="middle" fill="#6e7681" font-size="9">CQRS · Handlers</text>
+    </g>
+
+    <!-- 3: DOMAIN -->
+    <g>
+      <rect x="514" y="88" width="134" height="92" rx="10" fill="#0b0e16" fill-opacity="0.8" stroke="#242c42"/>
+      <rect class="fwd n3" x="514" y="88" width="134" height="92" rx="10" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-width="1.5"/>
+      <rect class="bck b3" x="514" y="88" width="134" height="92" rx="10" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="1.5"/>
+      <text class="mono" x="581" y="112" text-anchor="middle" fill="#3d4657" font-size="8.5" letter-spacing="1.2">LAYER 03 · CORE</text>
+      <text class="mono" x="581" y="138" text-anchor="middle" fill="#c9d1d9" font-size="12.5" font-weight="600" letter-spacing="0.5">DOMAIN</text>
+      <text class="mono" x="581" y="159" text-anchor="middle" fill="#6e7681" font-size="9">Entities · Rules</text>
+    </g>
+
+    <!-- 4: INFRASTRUCTURE -->
+    <g>
+      <rect x="676" y="88" width="134" height="92" rx="10" fill="#0b0e16" fill-opacity="0.8" stroke="#242c42"/>
+      <rect class="fwd n4" x="676" y="88" width="134" height="92" rx="10" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-width="1.5"/>
+      <rect class="bck b4" x="676" y="88" width="134" height="92" rx="10" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="1.5"/>
+      <text class="mono" x="743" y="112" text-anchor="middle" fill="#3d4657" font-size="8.5" letter-spacing="1.2">LAYER 04</text>
+      <text class="mono" x="743" y="138" text-anchor="middle" fill="#c9d1d9" font-size="12" font-weight="600" letter-spacing="0.3">INFRASTRUCTURE</text>
+      <text class="mono" x="743" y="159" text-anchor="middle" fill="#6e7681" font-size="9">EF Core · Repos</text>
+    </g>
+
+    <!-- 5: DATABASE -->
+    <g>
+      <rect x="838" y="88" width="134" height="92" rx="10" fill="#0b0e16" fill-opacity="0.8" stroke="#242c42"/>
+      <rect class="fwd n5" x="838" y="88" width="134" height="92" rx="10" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-width="1.5"/>
+      <rect class="bck b5" x="838" y="88" width="134" height="92" rx="10" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="1.5"/>
+      <g stroke="#3d4657" stroke-width="1.2" fill="none">
+        <ellipse cx="905" cy="111" rx="10" ry="3.6"/>
+        <path d="M895,111 v8 a10,3.6 0 0 0 20,0 v-8"/>
+      </g>
+      <text class="mono" x="905" y="141" text-anchor="middle" fill="#c9d1d9" font-size="12.5" font-weight="600" letter-spacing="0.5">DATABASE</text>
+      <text class="mono" x="905" y="161" text-anchor="middle" fill="#6e7681" font-size="9">MSSQL · Postgres</text>
+    </g>
+
+    <!-- ============ TRANSPORT LANE ============ -->
+    <g>
+      <line x1="95" y1="216" x2="905" y2="216" stroke="url(#reqLine)" stroke-width="2"/>
+      <line class="dash" x1="95" y1="216" x2="905" y2="216" stroke="#6366f1" stroke-opacity="0.3" stroke-width="1.2"/>
+      <g stroke="#2d3650" stroke-width="1.4">
+        <line x1="95" y1="209" x2="95" y2="223"/>
+        <line x1="257" y1="209" x2="257" y2="223"/>
+        <line x1="419" y1="209" x2="419" y2="223"/>
+        <line x1="581" y1="209" x2="581" y2="223"/>
+        <line x1="743" y1="209" x2="743" y2="223"/>
+        <line x1="905" y1="209" x2="905" y2="223"/>
+      </g>
+    </g>
+
+    <!-- request packet -->
+    <g filter="url(#pGlow)">
+      <circle r="6" fill="#6366f1" opacity="0">
+        <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+          path="M95,216 L905,216" keyPoints="0;1;1" keyTimes="0;0.4125;1"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.40;0.43;1" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="2.5" fill="#ffffff" opacity="0">
+        <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+          path="M95,216 L905,216" keyPoints="0;1;1" keyTimes="0;0.4125;1"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.40;0.43;1" dur="8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- response packet -->
+    <g filter="url(#pGlow)">
+      <circle r="6" fill="#3fb950" opacity="0">
+        <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+          path="M905,216 L95,216" keyPoints="0;0;1;1" keyTimes="0;0.45;0.8625;1"/>
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.46;0.85;0.87;1" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="2.5" fill="#ffffff" opacity="0">
+        <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+          path="M905,216 L95,216" keyPoints="0;0;1;1" keyTimes="0;0.45;0.8625;1"/>
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.46;0.85;0.87;1" dur="8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- travelling labels -->
+    <g>
+      <text class="mono" y="241" font-size="9" fill="#818cf8" text-anchor="middle" letter-spacing="0.8" opacity="0">
+        <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+          path="M95,0 L905,0" keyPoints="0;1;1" keyTimes="0;0.4125;1"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.40;0.43;1" dur="8s" repeatCount="indefinite"/>
+        REQUEST
+      </text>
+      <text class="mono" y="241" font-size="9" fill="#3fb950" text-anchor="middle" letter-spacing="0.8" opacity="0">
+        <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+          path="M905,0 L95,0" keyPoints="0;0;1;1" keyTimes="0;0.45;0.8625;1"/>
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.46;0.85;0.87;1" dur="8s" repeatCount="indefinite"/>
+        200 OK
+      </text>
+    </g>
+
+    <!-- footer principles -->
+    <line x1="28" y1="258" x2="972" y2="258" stroke="#1c2333"/>
+    <g class="mono" font-size="9.5" fill="#6e7681">
+      <circle cx="34" cy="278" r="2.5" fill="#6366f1"/>
+      <text x="46" y="282">dependencies point inward</text>
+      <circle cx="248" cy="278" r="2.5" fill="#6366f1"/>
+      <text x="260" y="282">domain knows nothing about the outside</text>
+      <circle cx="574" cy="278" r="2.5" fill="#6366f1"/>
+      <text x="586" y="282">every layer is testable in isolation</text>
+      <circle cx="852" cy="278" r="2.5" fill="#22d3ee"/>
+      <text x="864" y="282">SOLID</text>
+    </g>
+  </g>
+</svg>
